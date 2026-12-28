@@ -24,7 +24,7 @@ document.querySelector('#replay').onclick = () => {
   replay();
 };
 const sections = document.querySelectorAll('main section');
-const links = document.querySelectorAll('nav a');
+const links = document.querySelectorAll('header nav a');
 function onScroll(){
   const distance = story.offsetHeight - scene.offsetHeight;
   progress = clamp(-story.getBoundingClientRect().top / Math.max(1,distance)) * 100;

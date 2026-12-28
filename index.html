@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#110e09">
   <meta name="description" content="Alitas acevichadas, BBQ, Honey Mustard, Crispy y Teriyaki con papas y ensalada. Arma tu pedido para recojo o delivery.">
   <title>Ember &amp; Bun | Alitas en Lima</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="preload" href="castoro.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="story.js?v=2"></script>
   <script defer src="cart.js"></script>
@@ -99,7 +99,56 @@
       </form>
     </section>
   </main>
-  <footer><a class="brand" href="#inicio">EMBER <span>&amp;</span> BUN</a><a href="#inicio">Volver arriba ↑</a></footer>
+  <footer id="pie">
+    <svg class="flames" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 186
+        C65 148 8 103 80 67 C48 125 140 116 106 188
+        C90 223 134 238 150 204 C162 178 141 151 122 143
+        C215 153 154 260 217 263 C264 265 249 206 205 191
+        C177 179 180 131 203 116 C190 165 254 185 270 141
+        C295 75 224 50 191 36 C348 42 348 160 326 219
+        C297 295 402 302 385 230 C378 204 389 180 421 162
+        C401 207 475 222 435 266 C426 295 488 304 495 246
+        C499 211 449 185 479 141 C475 181 535 177 533 217
+        C534 261 574 251 562 206 C546 144 632 142 593 79
+        C650 116 629 151 611 196 C591 246 665 237 655 176
+        C641 92 757 93 729 12 C792 77 735 110 776 145
+        C817 180 801 223 780 247 C828 244 839 186 829 151
+        C898 208 826 253 876 268 C926 282 947 216 908 189
+        C885 173 915 129 948 120 C914 155 977 164 977 208
+        C976 241 952 284 1007 283 C1057 282 1024 225 1065 212
+        C1045 257 1110 264 1114 217 C1120 159 1051 155 1087 91
+        C1076 123 1146 162 1160 99 C1169 56 1138 36 1110 30
+        C1247 53 1244 151 1194 207 C1156 248 1201 292 1239 253
+        C1270 221 1230 182 1289 145 C1259 192 1330 231 1349 172
+        C1365 120 1258 73 1366 15 C1323 102 1431 87 1416 202
+        C1410 244 1430 247 1440 250 L1440 320 H0Z"/>
+    </svg>
+    <div class="footer-body">
+      <div class="footer-columns">
+        <nav aria-label="Pie de página">
+          <h3>Navegación</h3>
+          <a href="#inicio">Inicio</a>
+          <a href="#carta">Carta</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="footer-order">
+          <h3>¿Se te antojan unas alitas?</h3>
+          <p>Elige tus sabores y arma tu pedido.</p>
+          <a class="pill" href="#carta">Ver la carta <span>→</span></a>
+        </div>
+        <div class="footer-info">
+          <h3>Ember &amp; Bun</h3>
+          <a href="#ubicacion">Ubicación y horarios</a>
+          <a href="#inicio">Volver arriba ↑</a>
+          <small>© 2026 Ember &amp; Bun</small>
+        </div>
+      </div>
+      <a class="footer-brand" href="#inicio" aria-label="Ember &amp; Bun, volver al inicio">EMBER &amp; BUN</a>
+    </div>
+  </footer>
   <dialog id="cart" aria-labelledby="title">
     <div class="bar"><h2 id="title">Tu pedido</h2><button id="close-cart" aria-label="Cerrar carrito">×</button></div>
     <div id="items" aria-live="polite"></div>
