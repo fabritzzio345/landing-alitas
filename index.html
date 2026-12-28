@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#110e09">
   <meta name="description" content="Alitas acevichadas, BBQ, Honey Mustard, Crispy y Teriyaki con papas y ensalada. Arma tu pedido para recojo o delivery.">
   <title>Ember &amp; Bun | Alitas en Lima</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="preload" href="castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="story.js"></script>
+  <script defer src="story.js?v=2"></script>
   <script defer src="cart.js"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
   <main>
     <section id="inicio" class="story">
       <div class="stage">
-        <img id="food" src="alitas.webp" srcset="alitas-movil.webp 1000w, alitas.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="Alitas acevichadas acompañadas de papas doradas y ensalada. Otros sabores disponibles: BBQ, Honey Mustard, Crispy y Teriyaki.">
+        <img id="food" src="sabores.webp" srcset="sabores-movil.webp 1040w, sabores.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" alt="Alitas acevichadas acompañadas de papas doradas y ensalada. Otros sabores disponibles: BBQ, Honey Mustard, Crispy y Teriyaki.">
         <canvas aria-hidden="true"></canvas>
         <div class="intro">
           <h1>Alitas<br>acevichadas.</h1>
@@ -37,23 +37,30 @@
           <p>Con papas doradas, ensalada fresca y una salsa de limón, ají y cilantro.</p>
         </div>
         <h2 class="build" hidden>Salsa acevichada.</h2>
-        <a href="#carta" class="menu-link" aria-label="Ver el menú" hidden></a>
-        <a href="#contacto" class="chat-link" aria-label="Contacto" hidden></a>
-        <a href="#carta" class="down-link" aria-label="Continuar a la carta" hidden></a>
-        <div class="mobile-menu" hidden>
-          <h2>Alitas para cada antojo.</h2>
-          <p>Acevichada · BBQ · Honey Mustard · Crispy · Teriyaki</p>
-          <a class="pill filled" href="#carta">Ver carta</a>
+        <div class="lineup" hidden>
+          <div class="flavor-title">
+            <h2>Alitas para<br>cada antojo.</h2>
+            <a class="pill filled" href="#carta">Ver el menú <span>→</span></a>
+          </div>
+          <div class="flavor-photo">
+            <img src="sabores.webp" srcset="sabores-movil.webp 1040w, sabores.webp 1672w" sizes="100vw" width="1672" height="941" alt="Los cinco platos de alitas sobre piedra, con las acevichadas al centro.">
+            <span class="bbq">BBQ</span>
+            <span class="honey">Honey Mustard</span>
+            <span class="crispy">Crispy</span>
+            <span class="teriyaki">Teriyaki</span>
+            <span class="acevichada">Acevichada</span>
+          </div>
         </div>
         <div class="controls">
           <button id="replay" aria-label="Repetir caída">Repetir</button>
-          <a href="#sabores">Ver sabores <span>↓</span></a>
+          <a class="see-flavors" href="#sabores">Ver sabores <span>↓</span></a>
         </div>
       </div>
       <span id="sabores" aria-hidden="true"></span>
     </section>
     <section id="carta" class="content">
-      <div>
+      <div class="menu-intro">
+        <img class="wing" src="alita-carta.webp" loading="lazy" alt="" width="960" height="960">
         <h2>La carta.</h2>
         <p>Elige tus sabores. Cada combo viene con papas fritas y ensalada.</p>
         <p class="muted">Precios de muestra en soles.</p>
@@ -61,7 +68,7 @@
       <div id="products"></div>
     </section>
     <section id="nosotros" class="content">
-      <div class="photo"><img src="alitas-movil.webp" loading="lazy" width="1000" height="563" alt="Alitas con salsa acevichada y cebolla morada"></div>
+      <div class="photo"><img src="sabores-movil.webp" loading="lazy" width="1040" height="585" alt="Alitas con salsa acevichada y cebolla morada"></div>
       <div>
         <h2>De la cocina<br>a tu mesa.</h2>
         <p>En Ember &amp; Bun freímos las alitas al momento. Para las acevichadas, mezclamos limón, ají y cilantro y añadimos la salsa justo antes de servir.</p>

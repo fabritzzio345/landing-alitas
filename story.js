@@ -6,10 +6,9 @@ const photo = document.querySelector('#food');
 const intro = scene.querySelector('.intro');
 const side = scene.querySelector('.side');
 const title = scene.querySelector('.build');
-const menuLink = scene.querySelector('.menu-link');
-const mobileMenu = scene.querySelector('.mobile-menu');
-const chatLink = scene.querySelector('.chat-link');
-const downLink = scene.querySelector('.down-link');
+const lineup = scene.querySelector('.lineup');
+const flavorPhoto = lineup.querySelector('.flavor-photo');
+const seeFlavors = scene.querySelector('.see-flavors');
 const surroundings = [document.querySelector('header'), intro, side, scene.querySelector('.controls')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = n => Math.max(0, Math.min(1, n));
@@ -126,7 +125,7 @@ let steamClock=0
 function updateSteam(){
  const now=performance.now()
  if(steamClock&& (reduced||now-steamClock<32))return
- const steps=steamClock?Math.min(3,Math.round((now-steamClock)/33)):105
+ const steps=steamClock?Math.min(3,Math.round((now-steamClock)/33)):35
  steamClock=now
  for(const state of vapors){
  for(let i=0;i<steps;i++)advance(state)
@@ -143,16 +142,16 @@ function warmSteam(x,y,width,rise,variant,opacity){
  ctx.drawImage(vapors[variant%3].layer,-width/2,-rise,width,rise)
  ctx.restore()
 }
-function steam(offset){
+function steam(){
  const sources=[[711,489,450,290],[377,402,270,175],[1291,337,298,205],[195,620,285,195],[1350,630,285,201]]
  sources.forEach(([x,y,w,h],i)=>{
- warmSteam(x,offset+y-65,w,h,i,i===0?.61:.49)
+ warmSteam(x,y,w,h,i,i===0?.61:.49)
  })
 }
 
-const plate = new Path2D('M435 573 Q445 490 610 461 L674 449 700 426 731 425 746 389 798 385 839 386 865 350 903 372 940 382 974 377 1014 400 1065 451 Q1240 484 1240 575 C1240 689 1055 768 839 768 C620 768 435 694 435 573Z');
+const plate = new Path2D('M463 570 Q466 483 627 448 L663 436 689 421 738 404 758 392 788 370 822 377 848 351 866 358 882 340 909 356 941 348 971 367 1005 374 1057 425 Q1220 466 1220 570 C1220 678 1050 738 841 738 C635 738 463 670 463 570Z');
 function draw(now){
-  const mobile = innerWidth <= 760;
+  const mobile = matchMedia('(max-width: 820px) and (orientation: portrait), (max-width: 620px)').matches;
   const w = scene.clientWidth, h = scene.clientHeight;
   const ratio = Math.min(devicePixelRatio, 2);
   const cw = Math.round(w*ratio), ch = Math.round(h*ratio);
@@ -173,42 +172,39 @@ function draw(now){
     el.hidden = alpha === 0;
     el.style.opacity = alpha;
   }
-  menuLink.hidden = chatLink.hidden = downLink.hidden = end < 1 || mobile;
-  mobileMenu.hidden = end < 1 || !mobile;
-  const full = Math.min(w/1672,h/876);
-  const top = (h-876*full)/2;
+  lineup.hidden = end === 0;
+  lineup.style.opacity = end;
+  lineup.inert = end < .8;
+  seeFlavors.hidden = end > .8;
+  const frame = flavorPhoto.getBoundingClientRect();
+  const full = frame.width / 1672;
+  const top = frame.top - scene.getBoundingClientRect().top;
   if(end){
     ctx.save();
-    ctx.translate((w-1672*full)/2,top);
+    ctx.translate((w-frame.width)/2,top);
     ctx.scale(full,full);
     ctx.globalAlpha = end;
-    if(mobile){
-      const sourceY = photo.naturalHeight*350/941;
-      const sourceH = photo.naturalHeight*425/941;
-      ctx.drawImage(photo,0,sourceY,photo.naturalWidth,sourceH,0,285,1672,425);
-    } else {
-      ctx.drawImage(photo,0,0,photo.naturalWidth,photo.naturalHeight,0,-65,1672,941);
-    }
-    if(end === 1) steam(-65);
+    steam();
     ctx.restore();
   }
   if(end<1){
-    const base = mobile ? Math.min(w/890,h/1000) : Math.min(w/1840,h/850);
-    const size = base*(1+.25*seg(22,52))*(1-end)+full*end;
-    const cy = h*(mobile?.53:.51)*(1-end)+(top+495*full)*end;
+    const base = mobile ? Math.min(w/890,h/1060) : Math.min(w/1840,h/850);
+    const land = seg(55,72);
+    const size = base*(1+.25*seg(22,52))*(1-land)+full*land;
+    const cy = h*(mobile?.53:.51)*(1-land)+(top+540*full)*land;
     ctx.save();
     ctx.translate(w/2+dx,cy+dy);
     ctx.scale(size,size);
-    ctx.translate(-836,-560);
+    ctx.translate(-841,-540);
     ctx.globalAlpha = 1-end;
     ctx.fillStyle = '#080603';
     ctx.beginPath();
-    ctx.ellipse(836,772,402-95*height,27-9*height,0,0,Math.PI*2);
+    ctx.ellipse(841,742,378-95*height,27-9*height,0,0,Math.PI*2);
     ctx.fill();
     ctx.save();
-    ctx.translate(836,768-height*(mobile ? 220 : 440)-bounce);
+    ctx.translate(841,738-height*(mobile ? 160 : 440)-bounce);
     ctx.rotate(-.075*height+.018*Math.sin(impact*15)*(1-impact));
-    ctx.translate(-836,-768);
+    ctx.translate(-841,-738);
     ctx.clip(plate);
     ctx.drawImage(photo,0,0,1672,941);
     ctx.restore();
@@ -219,7 +215,7 @@ function draw(now){
   if(elapsed===1) start=0;
 }
 function tick(now){
-  if(dirty || start || (!reduced && now-lastFrame>33 && progress>=32 && progress<100)){
+  if(dirty || start || (!reduced && now-lastFrame>33 && progress>=32 && story.getBoundingClientRect().bottom > 0)){
     draw(now);
     lastFrame = now;
     dirty = false;
@@ -233,4 +229,3 @@ photo.decode().then(()=>{
   if(!progress) replay();
   requestAnimationFrame(tick);
 });
-
