@@ -150,6 +150,25 @@ function steam(){
 }
 
 const plate = new Path2D('M463 570 Q466 483 627 448 L663 436 689 421 738 404 758 392 788 370 822 377 848 351 866 358 882 340 909 356 941 348 971 367 1005 374 1057 425 Q1220 466 1220 570 C1220 678 1050 738 841 738 C635 738 463 670 463 570Z');
+function drawPlate(split) {
+  if (!split) {
+    ctx.clip(plate);
+    ctx.drawImage(photo, 0, 0, 1672, 941);
+    return;
+  }
+  for (const direction of [-1, 1]) {
+    ctx.save();
+    ctx.translate(direction * split * 95, -split * 18);
+    ctx.rotate(direction * split * .035);
+    ctx.clip(plate);
+    ctx.beginPath();
+    ctx.rect(direction < 0 ? 0 : 841, 0, 841, 941);
+    ctx.clip();
+    ctx.drawImage(photo, 0, 0, 1672, 941);
+    ctx.restore();
+  }
+}
+
 function draw(now){
   const mobile = matchMedia('(max-width: 820px) and (orientation: portrait), (max-width: 620px)').matches;
   const w = scene.clientWidth, h = scene.clientHeight;
@@ -190,7 +209,9 @@ function draw(now){
   if(end<1){
     const base = mobile ? Math.min(w/890,h/1060) : Math.min(w/1840,h/850);
     const land = seg(55,72);
-    const size = base*(1+.25*seg(22,52))*(1-land)+full*land;
+    const split = reduced ? 0 : Math.sin(Math.PI * seg(25,55));
+    const zoom = mobile ? .08 : .25;
+    const size = Math.min(base*(1+zoom*seg(22,52)), w/(820+split*210))*(1-land)+full*land;
     const cy = h*(mobile?.53:.51)*(1-land)+(top+540*full)*land;
     ctx.save();
     ctx.translate(w/2+dx,cy+dy);
@@ -205,8 +226,7 @@ function draw(now){
     ctx.translate(841,738-height*(mobile ? 160 : 440)-bounce);
     ctx.rotate(-.075*height+.018*Math.sin(impact*15)*(1-impact));
     ctx.translate(-841,-738);
-    ctx.clip(plate);
-    ctx.drawImage(photo,0,0,1672,941);
+    drawPlate(split);
     ctx.restore();
     const steamIn = seg(32,45)*(1-seg(64,72));
     if(steamIn) warmSteam(711,490,438,258,0,steamIn*.58);

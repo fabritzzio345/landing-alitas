@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#110e09">
   <meta name="description" content="Alitas acevichadas, BBQ, Honey Mustard, Crispy y Teriyaki con papas y ensalada. Arma tu pedido para recojo o delivery.">
   <title>Ember &amp; Bun | Alitas en Lima</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="preload" href="castoro.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="story.js?v=2"></script>
-  <script defer src="cart.js"></script>
+  <script defer src="story.js?v=3"></script>
+  <script defer src="cart.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -67,11 +67,12 @@
       </div>
       <div id="products"></div>
     </section>
-    <section id="nosotros" class="content">
-      <div class="photo"><img src="sabores-movil.webp" loading="lazy" width="1040" height="585" alt="Alitas con salsa acevichada y cebolla morada"></div>
-      <div>
-        <h2>De la cocina<br>a tu mesa.</h2>
-        <p>En Ember &amp; Bun freímos las alitas al momento. Para las acevichadas, mezclamos limón, ají y cilantro y añadimos la salsa justo antes de servir.</p>
+    <section id="nosotros" aria-labelledby="about-title">
+      <img class="kitchen" src="equipo.webp" loading="lazy" width="1672" height="941"
+           alt="Dos cocineros sirven alitas con cilantro y papas fritas en la cocina.">
+      <div class="about-copy">
+        <h2 id="about-title">Quiénes <br>somos<span>.</span></h2>
+        <p>Somos el equipo de Ember &amp; Bun, en Lima. Freímos las alitas al momento y preparamos nuestra salsa acevichada con limón, ají y cilantro.</p>
         <a class="pill" href="#ubicacion">Visítanos <span>→</span></a>
       </div>
     </section>
@@ -150,6 +151,7 @@
     </div>
   </footer>
   <dialog id="cart" aria-labelledby="title">
+    <div class="cart-panel">
     <div class="bar"><h2 id="title">Tu pedido</h2><button id="close-cart" aria-label="Cerrar carrito">×</button></div>
     <div id="items" aria-live="polite"></div>
     <div class="bar total">Total de productos <b id="total">S/ 0</b></div>
@@ -164,6 +166,7 @@
       <p id="hint"></p>
       <a class="pill filled" id="send" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
       <button id="edit">Editar pedido</button>
+    </div>
     </div>
   </dialog>
 </body>
